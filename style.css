@@ -4,9 +4,15 @@
     box-sizing:border-box;
 }
 
+html{
+    min-height:100%;
+    scroll-behavior:smooth;
+}
+
 body{
     min-height:100vh;
-    overflow:hidden;
+    overflow-x:hidden;
+    overflow-y:auto;
     font-family:'Poppins',sans-serif;
 
     background:linear-gradient(
@@ -44,12 +50,19 @@ body{
 .intro-page{
     position:fixed;
     inset:0;
+    min-height:100dvh;
+
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
+
+    padding:20px;
+
     z-index:1000;
     transition:1s;
+
+    overflow-y:auto;
 }
 
 .intro-page.hidden{
@@ -75,6 +88,7 @@ body{
     font-size:2rem;
     color:#ffd6dc;
     margin-bottom:40px;
+    text-align:center;
 }
 
 /* BUTTON */
@@ -125,6 +139,8 @@ body{
     color:#ffe4e8;
 
     border:1px solid rgba(255,255,255,0.2);
+
+    text-align:center;
 }
 
 /* HEARTS */
@@ -157,6 +173,8 @@ body{
 .main-content{
     opacity:0;
     transition:1.5s;
+
+    min-height:100vh;
 }
 
 .main-content.visible{
@@ -226,10 +244,13 @@ body{
 
 .container{
     min-height:100vh;
+
     display:flex;
     justify-content:center;
     align-items:center;
-    padding:20px;
+
+    padding:30px 20px;
+
     position:relative;
     z-index:10;
 }
@@ -259,7 +280,12 @@ body{
     flex-direction:column;
     justify-content:center;
 
-    min-height:70vh;
+    /*
+       Removed fixed 70vh height.
+       Card can now grow naturally.
+    */
+
+    min-height:auto;
 }
 
 .heart-icon{
@@ -284,13 +310,14 @@ body{
 
     font-size:1.5rem;
 
-    line-height:1.5;
+    line-height:1.6;
 
     color:#ffe4e8;
 
-    max-height:60vh;
-
-    overflow:hidden;
+    /*
+       Removed max-height and overflow:hidden
+       so the entire message can be read.
+    */
 
     padding:0 10px;
 }
@@ -312,6 +339,8 @@ body{
     position:fixed;
     inset:0;
 
+    min-height:100dvh;
+
     display:none;
 
     justify-content:center;
@@ -325,12 +354,15 @@ body{
         #8b1e2d 50%,
         #e63956 100%
     );
+
+    overflow-y:auto;
+
+    padding:20px;
 }
 
 /* QUESTION ANIMATIONS */
 
 .question-transition{
-
     animation:questionFade 0.6s ease;
 }
 
@@ -350,7 +382,6 @@ body{
 /* CORRECT FLASH */
 
 .correct-answer{
-
     animation:correctPop 0.5s ease;
 }
 
@@ -372,7 +403,6 @@ body{
 /* WRONG SHAKE */
 
 .wrong-answer{
-
     animation:wrongShake 0.4s ease;
 }
 
@@ -399,9 +429,11 @@ body{
     }
 }
 
+/* GAME BOX */
+
 .game-box{
 
-    width:90%;
+    width:100%;
     max-width:500px;
 
     background:rgba(60,10,20,0.94);
@@ -421,6 +453,8 @@ body{
     0 0 40px rgba(255,77,109,0.25);
 
     transition:0.4s;
+
+    margin:auto;
 }
 
 .game-box h1{
@@ -433,6 +467,8 @@ body{
     font-size:1.2rem;
     margin-bottom:20px;
     color:#ffe4e8;
+
+    line-height:1.5;
 }
 
 /* INPUT */
@@ -458,6 +494,10 @@ body{
     font-size:1rem;
 
     outline:none;
+}
+
+#answerInput::placeholder{
+    color:#ffb6c1;
 }
 
 /* CHOICES */
@@ -494,6 +534,8 @@ body{
     border:1px solid rgba(255,255,255,0.08);
 
     backdrop-filter:blur(5px);
+
+    width:100%;
 }
 
 .choice-btn:hover{
@@ -532,10 +574,6 @@ body{
     ) !important;
 }
 
-#answerInput::placeholder{
-    color:#ffb6c1;
-}
-
 /* GAME BUTTON */
 
 .game-box button{
@@ -559,6 +597,8 @@ body{
     font-size:1rem;
 
     transition:0.3s;
+
+    max-width:100%;
 }
 
 .game-box button:hover{
@@ -572,36 +612,7 @@ body{
 #gameMessage{
     margin-top:20px;
     color:#ffe4e8;
-}
-
-/* MOBILE */
-
-@media(max-width:768px){
-
-    .intro-title{
-        font-size:3rem;
-    }
-
-    .intro-subtitle{
-        font-size:1.5rem;
-    }
-
-    .open-button{
-        font-size:1.5rem;
-        padding:15px 40px;
-    }
-
-    .confession-card{
-        padding:30px;
-    }
-
-    .confession-title{
-        font-size:2.2rem;
-    }
-
-    .confession-message{
-        font-size:1.5rem;
-    }
+    line-height:1.5;
 }
 
 /* MUSIC BUTTON */
@@ -648,4 +659,204 @@ body{
 
     box-shadow:
     0 15px 35px rgba(255,77,109,0.6);
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media(max-width:768px){
+
+    body{
+        overflow-x:hidden;
+        overflow-y:auto;
+    }
+
+    /* INTRO */
+
+    .intro-page{
+        padding:20px 15px;
+    }
+
+    .intro-title{
+        font-size:3.2rem;
+        line-height:1.1;
+        margin-bottom:15px;
+    }
+
+    .intro-subtitle{
+        font-size:1.5rem;
+        line-height:1.4;
+        margin-bottom:30px;
+    }
+
+    .open-button{
+        font-size:1.5rem;
+        padding:15px 40px;
+    }
+
+    .music-disclaimer{
+        font-size:0.85rem;
+        padding:10px 18px;
+        max-width:90%;
+    }
+
+    /* MAIN CONTENT */
+
+    .container{
+        min-height:100dvh;
+        padding:20px 12px;
+        align-items:flex-start;
+    }
+
+    .confession-card{
+
+        width:100%;
+
+        padding:25px 18px;
+
+        border-radius:25px;
+
+        min-height:auto;
+
+        margin:20px 0;
+    }
+
+    .heart-icon{
+        font-size:3rem;
+        margin-bottom:10px;
+    }
+
+    .confession-title{
+        font-size:2rem;
+        line-height:1.2;
+        margin-bottom:15px;
+    }
+
+    .confession-message{
+        font-size:1.25rem;
+        line-height:1.6;
+        padding:0 5px;
+    }
+
+    .signature{
+        font-size:1.5rem;
+        margin-top:20px;
+    }
+
+    /* MINI GAME */
+
+    .mini-game{
+        padding:15px;
+        align-items:flex-start;
+    }
+
+    .game-box{
+
+        width:100%;
+
+        padding:25px 18px;
+
+        border-radius:25px;
+
+        margin:20px 0;
+    }
+
+    .game-box h1{
+        font-size:2rem;
+        line-height:1.2;
+    }
+
+    #questionText{
+        font-size:1rem;
+        line-height:1.5;
+    }
+
+    #answerInput{
+        padding:13px;
+        font-size:1rem;
+    }
+
+    .choice-btn{
+        padding:13px 10px;
+        font-size:0.95rem;
+    }
+
+    .game-box button{
+        padding:13px 25px;
+        font-size:0.95rem;
+    }
+
+    /* MUSIC BUTTON */
+
+    .music-control{
+        width:50px;
+        height:50px;
+
+        top:12px;
+        right:12px;
+
+        font-size:1.2rem;
+    }
+
+    /* PETALS */
+
+    .petal{
+        font-size:1.2rem;
+    }
+
+    .peony{
+        font-size:2rem;
+    }
+}
+
+
+/* ========================================
+   SMALL PHONES
+   Example: iPhone SE / small Android
+======================================== */
+
+@media(max-width:400px){
+
+    .intro-title{
+        font-size:2.7rem;
+    }
+
+    .intro-subtitle{
+        font-size:1.3rem;
+    }
+
+    .open-button{
+        font-size:1.3rem;
+        padding:13px 32px;
+    }
+
+    .confession-card{
+        padding:22px 15px;
+    }
+
+    .confession-title{
+        font-size:1.8rem;
+    }
+
+    .confession-message{
+        font-size:1.15rem;
+    }
+
+    .signature{
+        font-size:1.4rem;
+    }
+
+    .game-box{
+        padding:22px 15px;
+    }
+
+    .game-box h1{
+        font-size:1.8rem;
+    }
+
+    #questionText{
+        font-size:0.95rem;
+    }
 }
